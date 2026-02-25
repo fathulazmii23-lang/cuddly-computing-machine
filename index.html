@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Aplikasi Kepuasan Pasien</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #4CAF50, #2E7D32);
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    max-width: 700px;
+    background: white;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    color: #2E7D32;
+}
+
+label {
+    font-weight: bold;
+}
+
+select, input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 15px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-submit {
+    background: #2E7D32;
+    color: white;
+}
+
+.btn-reset {
+    background: #c62828;
+    color: white;
+    margin-left: 10px;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>WEBSITE PENILAIAN TINGKAT KEPUASAN PASIEN</h2>
+    <p>Terhadap Higiene dan Sanitasi Penjamah Makanan</p>
+</div>
+
+<div class="container">
+
+<label>Nomor Rekam Medis:</label>
+<input type="text" id="rm" placeholder="Masukkan Nomor Rekam Medis">
+
+<label>Ruangan Rawat:</label>
+<input type="text" id="ruangan" placeholder="Contoh: Melati 2">
+
+<label>Tanggal:</label>
+<input type="date" id="tanggal">
+
+<hr>
+
+<label>Petugas menggunakan masker:</label>
+<select id="q1">
+<option value="1">1 - Sangat Tidak Puas</option>
+<option value="2">2 - Tidak Puas</option>
+<option value="3">3 - Cukup</option>
+<option value="4">4 - Puas</option>
+<option value="5">5 - Sangat Puas</option>
+</select>
+
+<label>Kebersihan alat makan:</label>
+<select id="q2">
+<option value="1">1 - Sangat Tidak Puas</option>
+<option value="2">2 - Tidak Puas</option>
+<option value="3">3 - Cukup</option>
+<option value="4">4 - Puas</option>
+<option value="5">5 - Sangat Puas</option>
+</select>
+
+<label>Petugas menggunakan sarung tangan:</label>
+<select id="q3">
+<option value="1">1 - Sangat Tidak Puas</option>
+<option value="2">2 - Tidak Puas</option>
+<option value="3">3 - Cukup</option>
+<option value="4">4 - Puas</option>
+<option value="5">5 - Sangat Puas</option>
+</select>
+
+<button class="btn-submit" onclick="hitung()">Submit</button>
+<button class="btn-reset" onclick="resetForm()">Reset</button>
+
+<div class="result" id="hasil"></div>
+
+</div>
+
+<script>
+
+// otomatis isi tanggal hari ini
+document.getElementById("tanggal").valueAsDate = new Date();
+
+function hitung(){
+
+let q1 = parseInt(document.getElementById("q1").value);
+let q2 = parseInt(document.getElementById("q2").value);
+let q3 = parseInt(document.getElementById("q3").value);
+
+let total = q1 + q2 + q3;
+let rata = total / 3;
+let kategori = "";
+
+if(rata >= 4){
+kategori = "Sangat Puas";
+}
+else if(rata >= 3){
+kategori = "Puas";
+}
+else if(rata >= 2){
+kategori = "Cukup";
+}
+else{
+kategori = "Tidak Puas";
+}
+
+document.getElementById("hasil").innerHTML =
+"Skor Rata-rata: " + rata.toFixed(2) +
+"<br>Kategori Kepuasan: " + kategori;
+
+}
+
+function resetForm(){
+document.getElementById("rm").value = "";
+document.getElementById("ruangan").value = "";
+document.getElementById("tanggal").valueAsDate = new Date();
+document.getElementById("q1").selectedIndex = 0;
+document.getElementById("q2").selectedIndex = 0;
+document.getElementById("q3").selectedIndex = 0;
+document.getElementById("hasil").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>
